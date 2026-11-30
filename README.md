@@ -1,5 +1,7 @@
 # Quex
 
+![](./quex-logo.svg)
+
 Initially, these are just a lot of big words!
 
 A high-performance, backend-agnostic dispatcher for quantum circuit execution.

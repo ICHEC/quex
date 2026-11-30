@@ -1,6 +1,6 @@
 title: Quex Documentation
 author: Rajarshi Tiwari
-logo: "" # Add a logo path later!
+logo: "quex-logo.svg" # Add a logo path later!
 execute:
   execute_notebooks: auto # Auto-runs your notebooks during build!
 
