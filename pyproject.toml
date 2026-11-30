@@ -1,6 +1,6 @@
 [project]
 name = "quex"
-version = "0.3.6"
+version = "0.3.7"
 description = "Simulator Backend for Quantum Computing"
 readme = "README.md"
 authors = [
