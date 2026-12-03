@@ -9,6 +9,7 @@ parts:
     chapters:
       - file: tutorials/quickstart
       - file: tutorials/random-circuit-generation
+      - file: tutorials/circuit-manipulation
       - file: tutorials/parameterised-circuits
       - file: tutorials/simulation-examples
   - caption: API Reference
