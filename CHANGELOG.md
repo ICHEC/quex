@@ -17,6 +17,7 @@
 - Auto-update cumulative changelog
 - Auto-update cumulative changelog
 - Auto-update cumulative changelog
+- Auto-update cumulative changelog
 
 ### ⚙️ Miscellaneous Tasks
 
@@ -28,3 +29,4 @@
 - Auto-bump version to 0.3.5 [skip ci]
 - Auto-bump version to 0.3.6 [skip ci]
 - Auto-bump version to 0.3.7 [skip ci]
+- Auto-bump version to 0.3.8 [skip ci]
