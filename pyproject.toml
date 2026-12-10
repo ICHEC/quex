@@ -32,10 +32,13 @@ jax-apple = ["jax>=0.6.2", "jaxlib>=0.6.2", "jax-metal; sys_platform == 'darwin'
 # NVIDIA CUDA 13 (JAX shipped official CUDA 13 wheels in >=0.8.0)
 jax-nvidia-cu13 = ["jax[cuda13]>=0.8.0"]
 cupy-nvidia-cu13 = ["cupy-cuda13x"]
+nvidia-cu13 = ["jax[cuda13]>=0.8.0", "cupy-cuda13x"]
+nvidia = ["jax[cuda13]>=0.8.0", "cupy-cuda13x"]
 
 # NVIDIA CUDA 12 (Legacy driver support)
 jax-nvidia-cu12 = ["jax[cuda12]>=0.6.2"]
 cupy-nvidia-cu12 = ["cupy-cuda12x"]
+nvidia-cu12 = ["jax-[cuda12]>=0.6.2", "cupy-cuda12x"]
 
 # Default NVIDIA granular aliases -> CUDA 13
 jax-nvidia = ["quex[jax-nvidia-cu13]"]
@@ -44,16 +47,13 @@ cupy-nvidia = ["quex[cupy-nvidia-cu13]"]
 # AMD ROCm
 jax-amd = ["jax>=0.6.2", "jaxlib>=0.6.2", "jax-rocm60-plugin"]
 cupy-amd = ["cupy-rocm-7-0; python_version < '3.12'"]
+amd = ["jax[rocm]>=0.8.0", "cupy-rocm-7-0"]
 
 # ==========================================
 # 2. MACRO EXTRAS ("Batteries Included")
 # ==========================================
 cpu = ["quex[jax-cpu]"]
 metal = ["quex[jax-apple]"]
-nvidia-cu13 = ["quex[jax-nvidia-cu13]", "quex[cupy-nvidia-cu13]"]
-nvidia-cu12 = ["quex[jax-nvidia-cu12]", "quex[cupy-nvidia-cu12]"]
-nvidia = ["quex[nvidia-cu13]"]
-amd = ["quex[jax-amd]", "quex[cupy-amd]"]
 
 [build-system]
 requires = ["hatchling"]
@@ -91,12 +91,24 @@ conflicts = [
         { extra = "cupy-nvidia-cu13" },
     ],
     [
+        { extra = "cupy-nvidia-cu12" },
+        { extra = "cupy-nvidia" },
+    ],
+    [
         { extra = "jax-nvidia-cu12" },
         { extra = "jax-nvidia-cu13" },
     ],
     [
+        { extra = "jax-nvidia-cu12" },
+        { extra = "jax-nvidia" },
+    ],
+    [
         { extra = "nvidia-cu12" },
         { extra = "nvidia-cu13" },
+    ],
+    [
+        { extra = "nvidia-cu12" },
+        { extra = "nvidia" },
     ],
 ]
 
