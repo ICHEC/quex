@@ -45,9 +45,9 @@ jax-nvidia = ["quex[jax-nvidia-cu13]"]
 cupy-nvidia = ["quex[cupy-nvidia-cu13]"]
 
 # AMD ROCm
-jax-amd = ["jax>=0.6.2", "jaxlib>=0.6.2", "jax-rocm60-plugin"]
-cupy-amd = ["cupy-rocm-7-0; python_version < '3.12'"]
-amd = ["jax[rocm]>=0.8.0", "cupy-rocm-7-0"]
+jax-amd = ["jax[rocm7-local]>=0.9.0"]
+cupy-amd = ["cupy-rocm-7-0"]   # this part -> python_version < '3.12' is obsolete now.
+amd = ["jax[rocm7-local]>=0.9.0", "cupy-rocm-7-0"]
 
 # ==========================================
 # 2. MACRO EXTRAS ("Batteries Included")
