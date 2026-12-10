@@ -27,18 +27,33 @@ Issues = "https://github.com/ICHEC/qse/issues"
 # ==========================================
 jax-cpu = ["jax>=0.6.2", "jaxlib>=0.6.2"]
 jax-apple = ["jax>=0.6.2", "jaxlib>=0.6.2", "jax-metal; sys_platform == 'darwin' and platform_machine == 'arm64'"]
-jax-nvidia = ["jax[cuda12]>=0.6.2"]
-cupy-nvidia = ["cupy-cuda12x"]
-jax-amd = ["jax>=0.6.2", "jaxlib>=0.6.2", "jax-rocm60-plugin"]
-cupy-amd = ["cupy-rocm-7-0; python_version < '3.12'"]
+
+
+# NVIDIA CUDA 13 (JAX shipped official CUDA 13 wheels in >=0.8.0)
+jax-nvidia-cu13 = ["jax[cuda13]>=0.8.0"]
+cupy-nvidia-cu13 = ["cupy-cuda13x"]
+nvidia-cu13 = ["jax[cuda13]>=0.8.0", "cupy-cuda13x"]
+nvidia = ["jax[cuda13]>=0.8.0", "cupy-cuda13x"]
+
+# NVIDIA CUDA 12 (Legacy driver support)
+jax-nvidia-cu12 = ["jax[cuda12]>=0.6.2"]
+cupy-nvidia-cu12 = ["cupy-cuda12x"]
+nvidia-cu12 = ["jax[cuda12]>=0.6.2", "cupy-cuda12x"]
+
+# Default NVIDIA granular aliases -> CUDA 13
+jax-nvidia = ["quex[jax-nvidia-cu13]"]
+cupy-nvidia = ["quex[cupy-nvidia-cu13]"]
+
+# AMD ROCm
+jax-amd = ["jax[rocm7-local]>=0.9.0"]
+cupy-amd = ["cupy-rocm-7-0"]   # this part -> python_version < '3.12' is obsolete now.
+amd = ["jax[rocm7-local]>=0.9.0", "cupy-rocm-7-0"]
 
 # ==========================================
 # 2. MACRO EXTRAS ("Batteries Included")
 # ==========================================
 cpu = ["quex[jax-cpu]"]
 metal = ["quex[jax-apple]"]
-nvidia = ["quex[jax-nvidia]", "quex[cupy-nvidia]"]
-amd = ["quex[jax-amd]", "quex[cupy-amd]"]
 
 [build-system]
 requires = ["hatchling"]
@@ -64,6 +79,37 @@ docs = [
     "sphinx-copybutton>=0.5.2",
     "sphinx-togglebutton>=0.4.5",
     "sphinxcontrib-mermaid>=2.0.1",
+]
+
+# ==========================================
+# 3. UV RESOLUTION CONFLICTS (Prevents co-installing CUDA 12 & 13)
+# ==========================================
+[tool.uv]
+conflicts = [
+    [
+        { extra = "cupy-nvidia-cu12" },
+        { extra = "cupy-nvidia-cu13" },
+    ],
+    [
+        { extra = "cupy-nvidia-cu12" },
+        { extra = "cupy-nvidia" },
+    ],
+    [
+        { extra = "jax-nvidia-cu12" },
+        { extra = "jax-nvidia-cu13" },
+    ],
+    [
+        { extra = "jax-nvidia-cu12" },
+        { extra = "jax-nvidia" },
+    ],
+    [
+        { extra = "nvidia-cu12" },
+        { extra = "nvidia-cu13" },
+    ],
+    [
+        { extra = "nvidia-cu12" },
+        { extra = "nvidia" },
+    ],
 ]
 
 [tool.ruff]

@@ -6,6 +6,16 @@ resolution-markers = [
     "python_full_version == '3.12.*'",
     "python_full_version < '3.12'",
 ]
+conflicts = [[
+    { package = "quex", extra = "cupy-nvidia-cu12" },
+    { package = "quex", extra = "cupy-nvidia-cu13" },
+], [
+    { package = "quex", extra = "jax-nvidia-cu12" },
+    { package = "quex", extra = "jax-nvidia-cu13" },
+], [
+    { package = "quex", extra = "nvidia-cu12" },
+    { package = "quex", extra = "nvidia-cu13" },
+]]
 
 [[package]]
 name = "accessible-pygments"
@@ -126,7 +136,7 @@ name = "cffi"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/56/b1ba7935a17738ae8453301356628e8147c79dbb825bcbc73dc7401f9846/cffi-2.0.0.tar.gz", hash = "sha256:44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529", size = 523588, upload-time = "2025-09-08T23:24:04.541Z" }
 wheels = [
@@ -285,7 +295,7 @@ name = "click"
 version = "8.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/bb/63/f9e1ea081ce35720d8b92acde70daaedace594dc93b693c869e0d5910718/click-8.3.3.tar.gz", hash = "sha256:398329ad4837b2ff7cbe1dd166a4c0f8900c3ca3a218de04466f38f6497f18a2", size = 328061, upload-time = "2026-04-22T15:11:27.506Z" }
 wheels = [
@@ -405,8 +415,8 @@ name = "cupy-cuda12x"
 version = "14.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder" },
-    { name = "numpy" },
+    { name = "cuda-pathfinder", marker = "extra == 'extra-4-quex-cupy-nvidia-cu12' or extra == 'extra-4-quex-nvidia-cu12' or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13')" },
+    { name = "numpy", marker = "extra == 'extra-4-quex-cupy-nvidia-cu12' or extra == 'extra-4-quex-nvidia-cu12' or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d9/11/6d089629f44591864bc8a11fa64c9d4fcd1afb4a7217954c806fb47c4fe5/cupy_cuda12x-14.0.1-cp311-cp311-manylinux2014_aarch64.whl", hash = "sha256:31e6a33579a06fde3ff238b8b6b72446384d17554b2a3b14f818c9ee44b0c2e6", size = 146237981, upload-time = "2026-02-20T10:22:29.065Z" },
@@ -424,11 +434,42 @@ wheels = [
 ]
 
 [[package]]
+name = "cupy-cuda13x"
+version = "14.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cuda-pathfinder" },
+    { name = "numpy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8d/3c/4716e285f8459a5707ef39d84e9a7547bf16f87c583ac4789c0763d6d986/cupy_cuda13x-14.2.0-cp311-cp311-manylinux2014_aarch64.whl", hash = "sha256:a22e2f17c97940cd566f351f186d8fe04285280d052ca1512ff223febbe9979c", size = 74074375, upload-time = "2026-08-20T02:41:04.327Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/cb/41b6d8f1880e6f3128f8084b7622b1a3ca2d615ab77af9ef313b4aafed3d/cupy_cuda13x-14.2.0-cp311-cp311-manylinux2014_x86_64.whl", hash = "sha256:f94843e54500a9c8c169135f79572bfaba946efe4f7178e834c227280c1b0c12", size = 69969199, upload-time = "2026-08-20T02:41:07.842Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/eb/25b8c1a415ade6479ed684c5cbff1e6f5002a92cbf26ef826df56a40cf69/cupy_cuda13x-14.2.0-cp311-cp311-win_amd64.whl", hash = "sha256:3893acd8d4dc78d113736045eaa306e496ee7bd8253bd959513ba28c91ed396d", size = 36082966, upload-time = "2026-08-20T02:41:10.723Z" },
+    { url = "https://files.pythonhosted.org/packages/10/72/ad885cc21a21208b94044b34f50a840394b2e9dbb6111ed43959366aa6eb/cupy_cuda13x-14.2.0-cp311-cp311-win_arm64.whl", hash = "sha256:e0ad42a1ef35549282e2087a7c1e6ec8b7aa624a95e8fc0a60da777ca87e71de", size = 35136070, upload-time = "2026-09-01T06:41:38.284Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/c8/68e07ff959f6a9f93169e37a64a4c24223487102b8625191e4a566cab465/cupy_cuda13x-14.2.0-cp312-cp312-manylinux2014_aarch64.whl", hash = "sha256:0a9b6538079c5151dcd99cf44b94cc3f1242315b7de0498b4619cef9b2a7c2c8", size = 73382974, upload-time = "2026-08-20T02:41:13.648Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/bf/c4c25e97552320451afdcd459d4b6e0b715459594e998b23051c06db64c3/cupy_cuda13x-14.2.0-cp312-cp312-manylinux2014_x86_64.whl", hash = "sha256:9aafadbe29db3d4285026044aafeb28f2a3de4bd0df70718ec6892b7d27a4ded", size = 69439247, upload-time = "2026-08-20T02:41:17.375Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/88/0a4d2d075485c4a82bfcd4725300ff87d17de36dce27b36f720d286f0f70/cupy_cuda13x-14.2.0-cp312-cp312-win_amd64.whl", hash = "sha256:9e8bc8a7693c5c212cd1450d728f47e1f05aa07ae003de30415893d0daf7d243", size = 35986921, upload-time = "2026-08-20T02:41:20.253Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/ab/8a756f553397b8509906d4a1d8083d92d3d21cbde115504e7a5db97de61f/cupy_cuda13x-14.2.0-cp312-cp312-win_arm64.whl", hash = "sha256:0dae6d788752c987c1cd87adb903640620820feb895339e8bc51a01fba0fb804", size = 35049803, upload-time = "2026-09-01T06:41:43.442Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/02/3cb39774c71a16275c50b5d1e92ddcefa948ff1e69f464249b70a79b0abe/cupy_cuda13x-14.2.0-cp313-cp313-manylinux2014_aarch64.whl", hash = "sha256:449af7f608dc70ce64e8c45cf5a6ea0bbef51623e7c806b1a43445ae3c76e1e0", size = 72969322, upload-time = "2026-08-20T02:41:23.311Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/27/216370ae8c39fa9835645be3c27513ab72f52cf4f51faf58d799fba981b6/cupy_cuda13x-14.2.0-cp313-cp313-manylinux2014_x86_64.whl", hash = "sha256:5b79a606f6639d9bed74ef7072f36756a95a804c86d7adb367b39307ac771600", size = 69048238, upload-time = "2026-08-20T02:41:26.831Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/75/9df3c545baad4ff2e384db1ff6c8005fa4040492c4ee5672ca8b8711d29d/cupy_cuda13x-14.2.0-cp313-cp313-win_amd64.whl", hash = "sha256:f9a2a55abf889f6df68b5f62cd5f3ec4a2f305ac57ed09becd52e16201edcd86", size = 35965490, upload-time = "2026-08-20T02:41:29.943Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/3d/ee85ce39c2f32e8561c81c507df458a914b45d9a0eb1a54e5396c2cfd632/cupy_cuda13x-14.2.0-cp313-cp313-win_arm64.whl", hash = "sha256:5ddaf38291f60ec20e8c7889b28e339bf17ad1b4df768b8bb5e6c9f9e445efbb", size = 35029087, upload-time = "2026-09-01T06:41:48.593Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/70/8c80c9e7010193afed8ccb7110d6173aa23bf3a6ce2fc2450244b0fa50a1/cupy_cuda13x-14.2.0-cp314-cp314-manylinux2014_aarch64.whl", hash = "sha256:7ac57c4e16c62f265b5ecc2b45d6bbafe9dc70a99b849ed6cfb8d16f32204589", size = 72840193, upload-time = "2026-08-20T02:41:33.146Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/b8/4f4c4f34fc31ab8d136ed965a919505297974629d9852c50e15bfd616281/cupy_cuda13x-14.2.0-cp314-cp314-manylinux2014_x86_64.whl", hash = "sha256:ff0bdebd1b43c0c6db53095784c787c4e4eae671356cf521c4b7482ed78a1a7e", size = 68422828, upload-time = "2026-08-20T02:41:36.527Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/5c/58941ece5ed0b2cc8304f8ba81b5e8334759d409306475d53c52ac99809b/cupy_cuda13x-14.2.0-cp314-cp314-win_amd64.whl", hash = "sha256:b99a8bf9d5391954c0c08675a8cb39219923fe2ee249faa3546ebbf75783a360", size = 36110882, upload-time = "2026-08-20T02:41:39.837Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/c5/cc7d1a9b764b3f828e09b48a73d0fdeaad15ecd2c7e50507f6d5fcf5fd1a/cupy_cuda13x-14.2.0-cp314-cp314-win_arm64.whl", hash = "sha256:c61c59ba665948c0a855926997ee96026420b628816b2e406998ec797caddb22", size = 35184806, upload-time = "2026-09-01T06:41:58.317Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/54/a582ac70e9e75d3fad7ae073051bcd50dd128a1f66dd275291dc5f48d997/cupy_cuda13x-14.2.0-cp314-cp314t-manylinux2014_aarch64.whl", hash = "sha256:e8bb453551deced08ec5c4576da61ebf1e2b4a45aeff48e09f47ec332f7cad3d", size = 73336756, upload-time = "2026-08-20T02:41:42.718Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/aa/222151ba5061d7a01efe4009efad9f9a7164e15bb2a494d9aa86efc97d4f/cupy_cuda13x-14.2.0-cp314-cp314t-manylinux2014_x86_64.whl", hash = "sha256:313500c5d415f65d388e84a9d2eb7f07f97c23c85dc5785f986e75d46d9c9693", size = 68792663, upload-time = "2026-08-20T02:41:46.079Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/20/13dd37dbeaec879c8348fde2bfca67d96daa56a6e63e4a5083ff61660e53/cupy_cuda13x-14.2.0-cp314-cp314t-win_amd64.whl", hash = "sha256:c517fc55502a7e3d1a8b9310abad95cec61dded5a38d328fe0220bcf7b036268", size = 37004845, upload-time = "2026-08-20T02:41:48.963Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/5b/b1367f79abd90a259dbb7f0603dd162c03c3a76ec1d02c2527b0c79d46ba/cupy_cuda13x-14.2.0-cp314-cp314t-win_arm64.whl", hash = "sha256:83885db963eb0b95a0757b4907a37115a1d2aebfa9cf43b99ebac8db35713d37", size = 35485280, upload-time = "2026-09-01T06:41:53.618Z" },
+]
+
+[[package]]
 name = "cupy-rocm-7-0"
 version = "14.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", marker = "python_full_version < '3.12'" },
+    { name = "numpy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/db/43/0c81e8ebd4090157261f93681393f3bd74ca885df703fd0464e0e42cf565/cupy_rocm_7_0-14.0.1-cp311-cp311-manylinux2014_x86_64.whl", hash = "sha256:1397fad61f7599e1a4497aaa747a57c7ae3dfdbdceb3f45e85f9817272f42b40", size = 74401556, upload-time = "2026-02-20T10:25:09.186Z" },
@@ -583,7 +624,9 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/8b/0f/a91f143f356523ff682309732b175765a9bc2836fd7c081c2c67fedc1ad4/greenlet-3.5.0-cp311-cp311-macosx_11_0_universal2.whl", hash = "sha256:8f1cc966c126639cd152fdaa52624d2655f492faa79e013fea161de3e6dda082", size = 284726, upload-time = "2026-04-27T12:20:51.402Z" },
     { url = "https://files.pythonhosted.org/packages/95/82/800646c7ffc5dbabd75ddd2f6b519bb898c0c9c969e5d0473bfe5d20bcce/greenlet-3.5.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:362624e6a8e5bca3b8233e45eef33903a100e9539a2b995c364d595dbc4018b3", size = 604264, upload-time = "2026-04-27T12:52:39.494Z" },
     { url = "https://files.pythonhosted.org/packages/ca/ac/354867c0bba812fc33b15bc55aedafedd0aee3c7dd91dfca22444157dc0c/greenlet-3.5.0-cp311-cp311-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:5ecd83806b0f4c2f53b1018e0005cd82269ea01d42befc0368730028d850ed1c", size = 616099, upload-time = "2026-04-27T12:59:39.623Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/ab/192090c4a5b30df148c22bf4b8895457d739a7c7c5a7b9c41e5dd7f537f2/greenlet-3.5.0-cp311-cp311-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:fa94cb2288681e3a11645958f1871d48ee9211bd2f66628fdace505927d6e564", size = 623976, upload-time = "2026-04-27T13:02:37.363Z" },
     { url = "https://files.pythonhosted.org/packages/ff/b0/815bece7399e01cadb69014219eebd0042339875c59a59b0820a46ece356/greenlet-3.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0ff251e9a0279522e62f6176412869395a64ddf2b5c5f782ff609a8216a4e662", size = 615198, upload-time = "2026-04-27T12:25:25.928Z" },
+    { url = "https://files.pythonhosted.org/packages/24/11/05eb2b9b188c6df7d68a89c99134d644a7af616a40b9808e8e6ced315d5d/greenlet-3.5.0-cp311-cp311-manylinux_2_39_riscv64.whl", hash = "sha256:64d6ac45f7271f48e45f67c95b54ef73534c52ec041fcda8edf520c6d811f4bc", size = 418379, upload-time = "2026-04-27T13:05:12.755Z" },
     { url = "https://files.pythonhosted.org/packages/10/80/3b2c0a895d6698f6ddb31b07942ebfa982f3e30888bc5546a5b5990de8b2/greenlet-3.5.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:6d874e79afd41a96e11ff4c5d0bc90a80973e476fda1c2c64985667397df432b", size = 1574927, upload-time = "2026-04-27T12:53:25.81Z" },
     { url = "https://files.pythonhosted.org/packages/44/0e/f354af514a4c61454dbc68e44d47544a5a4d6317e30b77ddfa3a09f4c5f3/greenlet-3.5.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:0ed006e4b86c59de7467eb2601cd1b77b5a7d657d1ee55e30fe30d76451edba4", size = 1642683, upload-time = "2026-04-27T12:25:23.9Z" },
     { url = "https://files.pythonhosted.org/packages/fa/6a/87f38255201e993a1915265ebb80cd7c2c78b04a45744995abbf6b259fd8/greenlet-3.5.0-cp311-cp311-win_amd64.whl", hash = "sha256:703cb211b820dbffbbc55a16bfc6e4583a6e6e990f33a119d2cc8b83211119c8", size = 238115, upload-time = "2026-04-27T12:21:48.845Z" },
@@ -591,7 +634,9 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/32/f2ce6d4cac3e55bc6173f92dbe627e782e1850f89d986c3606feb63aafa7/greenlet-3.5.0-cp312-cp312-macosx_11_0_universal2.whl", hash = "sha256:db2910d3c809444e0a20147361f343fe2798e106af8d9d8506f5305302655a9f", size = 286228, upload-time = "2026-04-27T12:20:34.421Z" },
     { url = "https://files.pythonhosted.org/packages/b7/aa/caed9e5adf742315fc7be2a84196373aab4816e540e38ba0d76cb7584d68/greenlet-3.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3ec9ea74e7268ace7f9aab1b1a4e730193fc661b39a993cd91c606c32d4a3628", size = 601775, upload-time = "2026-04-27T12:52:41.045Z" },
     { url = "https://files.pythonhosted.org/packages/c7/af/90ae08497400a941595d12774447f752d3dfe0fbb012e35b76bc5c0ff37e/greenlet-3.5.0-cp312-cp312-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:54d243512da35485fc7a6bf3c178fdda6327a9d6506fcdd62b1abd1e41b2927b", size = 614436, upload-time = "2026-04-27T12:59:41.595Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/e9/4eeadf8cb3403ac274245ba75f07844abc7fa5f6787583fc9156ba741e0f/greenlet-3.5.0-cp312-cp312-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:41353ec2ecedf7aa8f682753a41919f8718031a6edac46b8d3dc7ed9e1ceb136", size = 620610, upload-time = "2026-04-27T13:02:39.194Z" },
     { url = "https://files.pythonhosted.org/packages/2b/e0/2e13df68f367e2f9960616927d60857dd7e56aaadd59a47c644216b2f920/greenlet-3.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9d280a7f5c331622c69f97eb167f33577ff2d1df282c41cd15907fc0a3ca198c", size = 611388, upload-time = "2026-04-27T12:25:28.008Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/ef/f913b3c0eb7d26d86a2401c5e1546c9d46b657efee724b06f6f4ac5d8824/greenlet-3.5.0-cp312-cp312-manylinux_2_39_riscv64.whl", hash = "sha256:58c1c374fe2b3d852f9b6b11a7dff4c85404e51b9a596fd9e89cf904eb09866d", size = 422775, upload-time = "2026-04-27T13:05:14.261Z" },
     { url = "https://files.pythonhosted.org/packages/82/f7/393c64055132ac0d488ef6be549253b7e6274194863967ddc0bc8f5b87b8/greenlet-3.5.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:1eb67d5adefb5bd2e182d42678a328979a209e4e82eb93575708185d31d1f588", size = 1570768, upload-time = "2026-04-27T12:53:28.099Z" },
     { url = "https://files.pythonhosted.org/packages/b8/4b/eaf7735253522cf56d1b74d672a58f54fc114702ceaf05def59aae72f6e1/greenlet-3.5.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:2628d6c86f6cb0cb45e0c3c54058bbec559f57eaae699447748cb3928150577e", size = 1635983, upload-time = "2026-04-27T12:25:26.903Z" },
     { url = "https://files.pythonhosted.org/packages/4c/fe/4fb3a0805bd5165da5ebf858da7cc01cce8061674106d2cf5bdab32cbfde/greenlet-3.5.0-cp312-cp312-win_amd64.whl", hash = "sha256:d4d9f0624c775f2dfc56ba54d515a8c771044346852a918b405914f6b19d7fd8", size = 238840, upload-time = "2026-04-27T12:23:54.806Z" },
@@ -599,7 +644,9 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/0c/58/fc576f99037ce19c5aa16628e4c3226b6d1419f72a62c79f5f40576e6eb3/greenlet-3.5.0-cp313-cp313-macosx_11_0_universal2.whl", hash = "sha256:5a5ed18de6a0f6cc7087f1563f6bd93fc7df1c19165ca01e9bde5a5dc281d106", size = 285066, upload-time = "2026-04-27T12:23:05.033Z" },
     { url = "https://files.pythonhosted.org/packages/4a/ba/b28ddbe6bfad6a8ac196ef0e8cff37bc65b79735995b9e410923fffeeb70/greenlet-3.5.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3a717fbc46d8a354fa675f7c1e813485b6ba3885f9bef0cd56e5ba27d758ff5b", size = 604414, upload-time = "2026-04-27T12:52:42.358Z" },
     { url = "https://files.pythonhosted.org/packages/09/06/4b69f8f0b67603a8be2790e55107a190b376f2627fe0eaf5695d85ffb3cd/greenlet-3.5.0-cp313-cp313-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:ddc090c5c1792b10246a78e8c2163ebbe04cf877f9d785c230a7b27b39ad038e", size = 617349, upload-time = "2026-04-27T12:59:43.32Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/15/a643b4ecd09969e30b8a150d5919960caae0abe4f5af75ab040b1ab85e78/greenlet-3.5.0-cp313-cp313-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:4964101b8585c144cbda5532b1aa644255126c08a265dae90c16e7a0e63aaa9d", size = 623234, upload-time = "2026-04-27T13:02:40.611Z" },
     { url = "https://files.pythonhosted.org/packages/8a/17/a3918541fd0ddefe024a69de6d16aa7b46d36ac19562adaa63c7fa180eff/greenlet-3.5.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2094acd54b272cb6eae8c03dd87b3fa1820a4cef18d6889c378d503500a1dc13", size = 613927, upload-time = "2026-04-27T12:25:30.28Z" },
+    { url = "https://files.pythonhosted.org/packages/77/18/3b13d5ef1275b0ffaf933b05efa21408ac4ca95823c7411d79682e4fdcff/greenlet-3.5.0-cp313-cp313-manylinux_2_39_riscv64.whl", hash = "sha256:7022615368890680e67b9965d33f5773aade330d5343bbe25560135aaa849eae", size = 425243, upload-time = "2026-04-27T13:05:15.689Z" },
     { url = "https://files.pythonhosted.org/packages/ee/e1/bd0af6213c7dd33175d8a462d4c1fe1175124ebed4855bc1475a5b5242c2/greenlet-3.5.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:5e05ba267789ea87b5a155cf0e810b1ab88bf18e9e8740813945ceb8ee4350ba", size = 1570893, upload-time = "2026-04-27T12:53:29.483Z" },
     { url = "https://files.pythonhosted.org/packages/9b/2a/0789702f864f5382cb476b93d7a9c823c10472658102ccd65f415747d2e2/greenlet-3.5.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:0ecec963079cd58cbd14723582384f11f166fd58883c15dcbfb342e0bc9b5846", size = 1636060, upload-time = "2026-04-27T12:25:28.845Z" },
     { url = "https://files.pythonhosted.org/packages/b2/8f/22bf9df92bbff0eb07842b60f7e63bf7675a9742df628437a9f02d09137f/greenlet-3.5.0-cp313-cp313-win_amd64.whl", hash = "sha256:728d9667d8f2f586644b748dbd9bb67e50d6a9381767d1357714ea6825bb3bf5", size = 238740, upload-time = "2026-04-27T12:24:01.341Z" },
@@ -607,7 +654,9 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/94/5e/a70f31e3e8d961c4ce589c15b28e4225d63704e431a23932a3808cbcc867/greenlet-3.5.0-cp314-cp314-macosx_11_0_universal2.whl", hash = "sha256:f35807464c4c58c55f0d31dfa83c541a5615d825c2fe3d2b95360cf7c4e3c0a8", size = 285564, upload-time = "2026-04-27T12:23:08.555Z" },
     { url = "https://files.pythonhosted.org/packages/af/a6/046c0a28e21833e4086918218cfb3d8bed51c075a1b700f20b9d7861c0f4/greenlet-3.5.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:55fa7ea52771be44af0de27d8b80c02cd18c2c3cddde6c847ecebdf72418b6a1", size = 651166, upload-time = "2026-04-27T12:52:43.644Z" },
     { url = "https://files.pythonhosted.org/packages/47/f8/4af27f71c5ff32a7fbc516adb46370d9c4ae2bc7bd3dc7d066ac542b4b15/greenlet-3.5.0-cp314-cp314-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:a97e4821aa710603f94de0da25f25096454d78ffdace5dc77f3a006bc01abba3", size = 663792, upload-time = "2026-04-27T12:59:44.93Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/89/2dadb89793c37ee8b4c237857188293e9060dc085f19845c292e00f8e091/greenlet-3.5.0-cp314-cp314-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:bf2d8a80bec89ab46221ae45c5373d5ba0bd36c19aa8508e85c6cd7e5106cd37", size = 668086, upload-time = "2026-04-27T13:02:42.314Z" },
     { url = "https://files.pythonhosted.org/packages/a3/59/1bd6d7428d6ed9106efbb8c52310c60fd04f6672490f452aeaa3829aa436/greenlet-3.5.0-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8f52a464e4ed91780bdfbbdd2b97197f3accaa629b98c200f4dffada759f3ae7", size = 660933, upload-time = "2026-04-27T12:25:33.276Z" },
+    { url = "https://files.pythonhosted.org/packages/82/35/75722be7e26a2af4cbd2dc35b0ed382dacf9394b7e75551f76ed1abe87f2/greenlet-3.5.0-cp314-cp314-manylinux_2_39_riscv64.whl", hash = "sha256:1bae92a1dd94c5f9d9493c3a212dd874c202442047cf96446412c862feca83a2", size = 470799, upload-time = "2026-04-27T13:05:17.094Z" },
     { url = "https://files.pythonhosted.org/packages/83/e4/b903e5a5fae1e8a28cdd32a0cfbfd560b668c25b692f67768822ddc5f40f/greenlet-3.5.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:762612baf1161ccb8437c0161c668a688223cba28e1bf038f4eb47b13e39ccdf", size = 1618401, upload-time = "2026-04-27T12:53:31.062Z" },
     { url = "https://files.pythonhosted.org/packages/0e/e3/5ec408a329acb854fb607a122e1ee5fb3ff649f9a97952948a90803c0d8e/greenlet-3.5.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:57a43c6079a89713522bc4bcb9f75070ecf5d3dbad7792bfe42239362cbf2a16", size = 1682038, upload-time = "2026-04-27T12:25:31.838Z" },
     { url = "https://files.pythonhosted.org/packages/91/20/6b165108058767ee643c55c5c4904d591a830ee2b3c7dbd359828fbc829f/greenlet-3.5.0-cp314-cp314-win_amd64.whl", hash = "sha256:3bc59be3945ae9750b9e7d45067d01ae3fe90ea5f9ade99239dabdd6e28a5033", size = 239835, upload-time = "2026-04-27T12:24:54.136Z" },
@@ -615,7 +664,9 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/78/a8/4522939255bb5409af4e87132f915446bf3622c2c292d14d3c38d128ae82/greenlet-3.5.0-cp314-cp314t-macosx_11_0_universal2.whl", hash = "sha256:a10a732421ab4fec934783ce3e54763470d0181db6e3468f9103a275c3ed1853", size = 293614, upload-time = "2026-04-27T12:24:12.874Z" },
     { url = "https://files.pythonhosted.org/packages/15/5e/8744c52e2c027b5a8772a01561934c8835f869733e101f62075c60430340/greenlet-3.5.0-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7fc391b1566f2907d17aaebe78f8855dc45675159a775fcf9e61f8ee0078e87f", size = 650723, upload-time = "2026-04-27T12:52:45.412Z" },
     { url = "https://files.pythonhosted.org/packages/00/ef/7b4c39c03cf46ceca512c5d3f914afd85aa30b2cc9a93015b0dd73e4be6c/greenlet-3.5.0-cp314-cp314t-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:680bd0e7ad5e8daa8a4aa89f68fd6adc834b8a8036dc256533f7e08f4a4b01f7", size = 656529, upload-time = "2026-04-27T12:59:46.295Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/5c/0602239503b124b70e39355cbdb39361ecfe65b87a5f2f63752c32f5286f/greenlet-3.5.0-cp314-cp314t-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:1aa4ce8debcd4ea7fb2e150f3036588c41493d1d52c43538924ae1819003f4ce", size = 657015, upload-time = "2026-04-27T13:02:43.973Z" },
     { url = "https://files.pythonhosted.org/packages/0b/b5/c7768f352f5c010f92064d0063f987e7dc0cd290a6d92a34109015ce4aa1/greenlet-3.5.0-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ddb36c7d6c9c0a65f18c7258634e0c416c6ab59caac8c987b96f80c2ebda0112", size = 654364, upload-time = "2026-04-27T12:25:35.64Z" },
+    { url = "https://files.pythonhosted.org/packages/38/51/8699f865f125dc952384cb432b0f7138aa4d8f2969a7d12d0df5b94d054d/greenlet-3.5.0-cp314-cp314t-manylinux_2_39_riscv64.whl", hash = "sha256:728a73687e39ae9ca34e4694cbf2f049d3fbc7174639468d0f67200a97d8f9e2", size = 488275, upload-time = "2026-04-27T13:05:18.28Z" },
     { url = "https://files.pythonhosted.org/packages/ef/d0/079ebe12e4b1fc758857ce5be1a5e73f06870f2101e52611d1e71925ce54/greenlet-3.5.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:e5ddf316ced87539144621453c3aef229575825fe60c604e62bedc4003f372b2", size = 1614204, upload-time = "2026-04-27T12:53:32.618Z" },
     { url = "https://files.pythonhosted.org/packages/6d/89/6c2fb63df3596552d20e58fb4d96669243388cf680cff222758812c7bfaa/greenlet-3.5.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:4a448128607be0de65342dc9b31be7f948ef4cc0bc8832069350abefd310a8f2", size = 1675480, upload-time = "2026-04-27T12:25:34.168Z" },
     { url = "https://files.pythonhosted.org/packages/15/32/77ee8a6c1564fc345a491a4e85b3bf360e4cf26eac98c4532d2fdb96e01f/greenlet-3.5.0-cp314-cp314t-win_amd64.whl", hash = "sha256:d60097128cb0a1cab9ea541186ea13cd7b847b8449a7787c2e2350da0cb82d86", size = 245324, upload-time = "2026-04-27T12:24:40.295Z" },
@@ -665,7 +716,7 @@ name = "ipykernel"
 version = "7.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "appnope", marker = "sys_platform == 'darwin'" },
+    { name = "appnope", marker = "sys_platform == 'darwin' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "comm" },
     { name = "debugpy" },
     { name = "ipython" },
@@ -689,18 +740,18 @@ name = "ipython"
 version = "9.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "decorator" },
     { name = "ipython-pygments-lexers" },
     { name = "jedi" },
     { name = "matplotlib-inline" },
-    { name = "pexpect", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "pexpect", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (sys_platform == 'win32' and extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (sys_platform == 'emscripten' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform == 'emscripten' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform == 'emscripten' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform == 'win32' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform == 'win32' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform == 'win32' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform == 'emscripten' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform == 'emscripten' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform == 'win32' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform == 'win32' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "prompt-toolkit" },
     { name = "psutil" },
     { name = "pygments" },
     { name = "stack-data" },
     { name = "traitlets" },
-    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cd/c4/87cda5842cf5c31837c06ddb588e11c3c35d8ece89b7a0108c06b8c9b00a/ipython-9.13.0.tar.gz", hash = "sha256:7e834b6afc99f020e3f05966ced34792f40267d64cb1ea9043886dab0dde5967", size = 4430549, upload-time = "2026-04-24T12:24:55.221Z" }
 wheels = [
@@ -753,7 +804,11 @@ wheels = [
 
 [package.optional-dependencies]
 cuda12 = [
-    { name = "jax-cuda12-plugin", extra = ["with-cuda"] },
+    { name = "jax-cuda12-plugin", extra = ["with-cuda"], marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
+    { name = "jaxlib", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
+]
+cuda13 = [
+    { name = "jax-cuda13-plugin", extra = ["with-cuda"] },
     { name = "jaxlib" },
 ]
 
@@ -771,7 +826,7 @@ name = "jax-cuda12-plugin"
 version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "jax-cuda12-pjrt" },
+    { name = "jax-cuda12-pjrt", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8e/85/8d8d48eb162723141cb75c2af11a17f22c29c6d73c5d2dadf73ac526974f/jax_cuda12_plugin-0.10.0-cp311-cp311-manylinux_2_27_aarch64.whl", hash = "sha256:1a4a4a56a832ad30e01c14085b1fa2440a55fa4ce0808e405e73650eff8afb31", size = 6687706, upload-time = "2026-04-16T12:32:25Z" },
@@ -790,18 +845,66 @@ wheels = [
 
 [package.optional-dependencies]
 with-cuda = [
-    { name = "nvidia-cublas-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cuda-cupti-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cuda-nvcc-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cuda-nvrtc-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cuda-runtime-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cudnn-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cufft-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cusolver-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-cusparse-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-nccl-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform == 'linux'" },
-    { name = "nvidia-nvshmem-cu12", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cuda-cupti-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cuda-nvcc-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cuda-nvrtc-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cuda-runtime-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cudnn-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cufft-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cusolver-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-cusparse-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-nccl-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+    { name = "nvidia-nvshmem-cu12", marker = "(sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (sys_platform == 'linux' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13')" },
+]
+
+[[package]]
+name = "jax-cuda13-pjrt"
+version = "0.10.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8a/7b/222e957b28c38b6ae37cbcf0e397c9f2b5be0c08236ddf72c545d185b3f5/jax_cuda13_pjrt-0.10.0-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:18f8dcd3b18778f5174bc01313c214c5cb8bfb3fb1c3d01344795d7424fe2b51", size = 113182882, upload-time = "2026-04-16T12:32:46.599Z" },
+    { url = "https://files.pythonhosted.org/packages/21/98/77f15d81fd0637da454e453c8456d4a2b5c8b2e66823b4237ee8689152cf/jax_cuda13_pjrt-0.10.0-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:848d6ae3e663d040c53e902ea9d380a902bfa5e7da881053cec408360036fa7a", size = 118949754, upload-time = "2026-04-16T12:32:51.216Z" },
+]
+
+[[package]]
+name = "jax-cuda13-plugin"
+version = "0.10.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "jax-cuda13-pjrt" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/d6/969708896a4b870b55efc7b93e8f0d2956f641b77bd0dc0eb2ca5048b81a/jax_cuda13_plugin-0.10.0-cp311-cp311-manylinux_2_27_aarch64.whl", hash = "sha256:e3627f3378b93edb78ae9af097cf40e5f1f9ef47f7ed1f8f90f461a5dafebd03", size = 6079483, upload-time = "2026-04-16T12:32:54.327Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/34/ffb02e26060113db6397900a9a292e10a633a577e28b12ee8cb1efa744f1/jax_cuda13_plugin-0.10.0-cp311-cp311-manylinux_2_27_x86_64.whl", hash = "sha256:92770e31f1ea82948b9541b6e915a87cc76d484e3172eca455152ccc6d7e2a05", size = 6119806, upload-time = "2026-04-16T12:32:56.098Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/bf/6fadfbc22270a53b90e514d764d59c26a62a4c1159194868a69e9c6290f2/jax_cuda13_plugin-0.10.0-cp312-cp312-manylinux_2_27_aarch64.whl", hash = "sha256:56f1ca2a5ebcc4d399aaa72d845543d9291574d49545dca75d1cb1fff04637b4", size = 6074330, upload-time = "2026-04-16T12:32:57.772Z" },
+    { url = "https://files.pythonhosted.org/packages/21/1b/4e64882c7182828160236f92087f4a82cd0d9217608ef52d64bc91eeaa28/jax_cuda13_plugin-0.10.0-cp312-cp312-manylinux_2_27_x86_64.whl", hash = "sha256:34bbe4978e5534ef88d944ca8c3d12480ebbcd53fc75a7deb3fcab80769afd39", size = 6117248, upload-time = "2026-04-16T12:32:59.263Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/7a/afb7dec2b393a916b479c61ebd86aa993429834ed805a03a6c2c5e68915d/jax_cuda13_plugin-0.10.0-cp313-cp313-manylinux_2_27_aarch64.whl", hash = "sha256:894006be79b60310176c31fb2aae0f9182b7dc7a30081a2cb8de5917059f84bd", size = 6074152, upload-time = "2026-04-16T12:33:00.99Z" },
+    { url = "https://files.pythonhosted.org/packages/49/86/d166a452240c299c99bde6a4c3d410c690597d17b13a251d3e2a0a7bff19/jax_cuda13_plugin-0.10.0-cp313-cp313-manylinux_2_27_x86_64.whl", hash = "sha256:4c2022a2be1f4f3654dca98bd5487081ca9b5ae25b7004c8f86c449a4a1cd43f", size = 6116938, upload-time = "2026-04-16T12:33:02.517Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/cb/65abe3f07c3349d13fa526e38de00abaef962c25d336b3a33ac79bbe25f7/jax_cuda13_plugin-0.10.0-cp313-cp313t-manylinux_2_27_aarch64.whl", hash = "sha256:beca99daffb43690fa54f3bf73f42e68a0e1440b4ab36a0830da079786357222", size = 6089528, upload-time = "2026-04-16T12:33:04.31Z" },
+    { url = "https://files.pythonhosted.org/packages/10/0f/fa9a6ac2c0374c645430d799f91242ca3de47218e6bc4d88a3471b24e10e/jax_cuda13_plugin-0.10.0-cp313-cp313t-manylinux_2_27_x86_64.whl", hash = "sha256:4fd6fbd99ccc91c3c1bce9b9f566a5498922227085e55fa1109efb82e4842cd3", size = 6125592, upload-time = "2026-04-16T12:33:06.249Z" },
+    { url = "https://files.pythonhosted.org/packages/18/28/5a520f59b29ae11b67ca71fa60828a39a758f2d7707b1bad02be0ad895a4/jax_cuda13_plugin-0.10.0-cp314-cp314-manylinux_2_27_aarch64.whl", hash = "sha256:2ac8987e9a74376a4d26ed761d36008f44cba9279016a7a15c246cd6275cdd44", size = 6074511, upload-time = "2026-04-16T12:33:07.781Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/2b/5c63c29d155afdf1d7827f8c04efe8cac47fc6783d8c53959e43de879dcc/jax_cuda13_plugin-0.10.0-cp314-cp314-manylinux_2_27_x86_64.whl", hash = "sha256:09dff8dadac0334dccd43a79b00bb81f27df74ab05656b78d10ef784a29ea5f6", size = 6117535, upload-time = "2026-04-16T12:33:09.673Z" },
+    { url = "https://files.pythonhosted.org/packages/41/29/3f85cbb971a6083192d44171f26f6a834cec8b1446c95cd90badd08cd90a/jax_cuda13_plugin-0.10.0-cp314-cp314t-manylinux_2_27_aarch64.whl", hash = "sha256:2917c3e1d97d7158cd3ef2f1aee9bdc0bc3ccc544b53d57f259cf1c391404af4", size = 6089871, upload-time = "2026-04-16T12:33:11.445Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/54/909abfa92bcaf264d6d89662a0643f928cdb1b48b79ec11b37aa65d90ee2/jax_cuda13_plugin-0.10.0-cp314-cp314t-manylinux_2_27_x86_64.whl", hash = "sha256:d551547d8f964395c1accc994313237b57488bc7733a631b1d309c0753ea480c", size = 6125978, upload-time = "2026-04-16T12:33:13.483Z" },
+]
+
+[package.optional-dependencies]
+with-cuda = [
+    { name = "nvidia-cublas", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cuda-cupti", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cuda-nvcc", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cuda-nvrtc", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cuda-runtime", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cudnn-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cufft", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cusolver", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-cusparse", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-nccl-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-nvjitlink", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-nvshmem-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "nvidia-nvvm" },
 ]
 
 [[package]]
@@ -815,6 +918,7 @@ dependencies = [
     { name = "wheel" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/ec/9bb7f7f0ffd06c3fb89813126b2f698636ac7a4263ed7bdd1ff7d7c94f8f/jax_metal-0.1.1-py3-none-macosx_10_14_x86_64.whl", hash = "sha256:d918a78443cb808c9491a24a5c2a94cc4eabfd0461d5bcda29a8f332dfbe9b7e", size = 54662235, upload-time = "2024-10-08T16:57:30.128Z" },
     { url = "https://files.pythonhosted.org/packages/09/dc/6d8fbfc29d902251cf333414cf7dcfaf4b252a9920c881354584ed36270d/jax_metal-0.1.1-py3-none-macosx_13_0_arm64.whl", hash = "sha256:f1dbfecb298cdd3ba6da3ad6dc9a2adb63d71741f8b8ece28c296b32d608b6c8", size = 41179678, upload-time = "2024-10-08T16:56:31.563Z" },
 ]
 
@@ -1586,15 +1690,41 @@ wheels = [
 ]
 
 [[package]]
+name = "nvidia-cublas"
+version = "13.11.0.59"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cuda-nvrtc" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/04/00/2e4c5fea10635a4c722f5d6e6b854ab6846ece521c0f78c6fe873a84e937/nvidia_cublas-13.11.0.59-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:f174229685d908a1c98313d1ac6c9acb7e5072d6c8c3830c237deb8ea3789ad8", size = 401110711, upload-time = "2026-12-07T17:07:51.173Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/ab/81288302e929641df74a6003666893b45948509493d52071c6402793b54d/nvidia_cublas-13.11.0.59-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:76ab19833fe8b305ca9ff74a83a695c893e1e8bdafa1c23c0520c12d16ba7ef8", size = 515919281, upload-time = "2026-12-07T17:07:17.489Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/c8/1cffcc871945b15f841dc38b0667cc9c47581e355765f6a334e5718bdf5f/nvidia_cublas-13.11.0.59-py3-none-win_amd64.whl", hash = "sha256:d588500dea1bbb55139862456cfb9d869c984ffd408a28f04351a47f19eec3b0", size = 382714188, upload-time = "2026-12-07T17:14:54.346Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/1c/758b2fd238664ca03d642641fd3da125a9353887df6dad58bb89d887019c/nvidia_cublas-13.11.0.59-py3-none-win_arm64.whl", hash = "sha256:8ad000cdd61a781e3af1a3ec4d3521dc1815728f0fecbe8d29d4e34b629fba9f", size = 220949031, upload-time = "2026-12-07T17:19:19.704Z" },
+]
+
+[[package]]
 name = "nvidia-cublas-cu12"
 version = "12.9.2.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc-cu12" },
+    { name = "nvidia-cuda-nvrtc-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f7/a2/c96163a0fff1839c0c9548bbdeae7b853b867009e33b9b9264adc238b1cf/nvidia_cublas_cu12-12.9.2.10-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:5572131a59c3eebeeb1c4c8144f772d49372c20124916e072a0e3fc30df421d5", size = 575012079, upload-time = "2026-04-08T18:51:47.303Z" },
     { url = "https://files.pythonhosted.org/packages/cb/c0/0a517bfe63ccd3b92eb254d264e28fca3c7cab75d07daea315250fb1bf73/nvidia_cublas_cu12-12.9.2.10-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:e4f53a8ca8c5d6e8c492d0d0a3d565ecb59a751b19cfdaa4f6da0ab2104c1702", size = 581240110, upload-time = "2026-04-08T18:52:31.532Z" },
+    { url = "https://files.pythonhosted.org/packages/20/e2/fc9a0e985249d873150276d5afb02e39a66817fedbf1a385724393e505ed/nvidia_cublas_cu12-12.9.2.10-py3-none-win_amd64.whl", hash = "sha256:623f43027d40d44ceadf0043f002bd25cf353e8f13ce90b9a87057019f560661", size = 553162896, upload-time = "2026-04-08T18:53:10.035Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-cccl"
+version = "13.3.5.0.6"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/81/dc/9a056ef9bd05c55ddaed3afce160702e4ce8303b9ec1b38066044c18dcd2/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:6f30b8076b3e69951c459c94ae190bde51924b320076ebaec376d36848b4c76e", size = 4113650, upload-time = "2026-11-04T23:21:46.803Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/7e/4aa67cca14e0558b5a151a692f5ffe609930cdfc20d16c7a584de68424d4/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d5230098fa2df5021e1a00c0c4eee41797671a91119d31e892463e5ccf3ee326", size = 4113651, upload-time = "2026-11-04T23:21:54.262Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/36/cda28cc973cc31c710d83256cc5b225922a04e3a361fa1a19c166206f805/nvidia_cuda_cccl-13.3.5.0.6-py3-none-win_amd64.whl", hash = "sha256:6e1f96b71d582171cebd9ae1d7ffbfc726e112a0a41aef77b9ead500aad7e0a2", size = 4113630, upload-time = "2026-11-04T23:34:33.947Z" },
+    { url = "https://files.pythonhosted.org/packages/05/97/d71b6887711e37f19fbb22b624f412fcf226188b194cc1df5c48d6c61f2d/nvidia_cuda_cccl-13.3.5.0.6-py3-none-win_arm64.whl", hash = "sha256:a729999ca75633c6e2c7f48804fa982e00d75e5416284d010fadf82646c1d854", size = 4120910, upload-time = "2026-11-04T23:39:29.265Z" },
 ]
 
 [[package]]
@@ -1604,6 +1734,29 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/61/7e/82e49956b046bdc506c789235c587d9b3ef58b8bc1782258c1e247229647/nvidia_cuda_cccl_cu12-12.9.27-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d7898b38aa68beaa234d48f0868273702342a196d6e2e9d0ef058dca2390ebea", size = 3152245, upload-time = "2025-05-01T19:32:04.802Z" },
     { url = "https://files.pythonhosted.org/packages/18/2a/d4cd8506d2044e082f8cd921be57392e6a9b5ccd3ffdf050362430a3d5d5/nvidia_cuda_cccl_cu12-12.9.27-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:37869e17ce2e1ecec6eddf1927cca0f8c34e64fd848d40453df559091e2d7117", size = 3152243, upload-time = "2025-05-01T19:32:13.955Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/9b/1daf405620c7ac371b76b823c6336dd742673d41a150d9a04eec2c690379/nvidia_cuda_cccl_cu12-12.9.27-py3-none-win_amd64.whl", hash = "sha256:72106f95a9bb3be18472806b4f663ebf0f9248a86d14b4ae3305725b855d9d92", size = 3152175, upload-time = "2025-05-01T19:45:11.372Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-crt"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/96/97dafd9bcd88a84c87a74864c680341df12bf754ea6e99ea55053fe93eb3/nvidia_cuda_crt-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:48b30da5298f3f937e6b889397d1f2d2755af2eefedfb8550eab02b35da97056", size = 172732, upload-time = "2026-12-07T17:03:11.732Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/eb/db40d4c8f8c0fa60a142cbfaafee650ca2bdc714e7bce065d60dabfcea49/nvidia_cuda_crt-13.5.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3f0bb34086652b99925eba59087b095fd10d5f9569c25bcb73e666ba4ebebb94", size = 172731, upload-time = "2026-12-07T17:03:16.728Z" },
+    { url = "https://files.pythonhosted.org/packages/97/db/bc63264d481b7e4c61efd44a26ef2a719e058f7b26b30fece6462de4b936/nvidia_cuda_crt-13.5.79-py3-none-win_amd64.whl", hash = "sha256:15ad3405784bd9aa7bd29cffc043a50de6a10da70c82018007ed703f5b8dce1f", size = 173925, upload-time = "2026-12-07T17:13:26.857Z" },
+    { url = "https://files.pythonhosted.org/packages/99/3d/d45f6adaf110a91fdd0242d2d7292cf791940db56599be6914342caeb367/nvidia_cuda_crt-13.5.79-py3-none-win_arm64.whl", hash = "sha256:92e3b7ad89e25b7242fc62ff096e80178e4cff0f54c52137521f07120e985c68", size = 173927, upload-time = "2026-12-07T17:17:54.872Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-cupti"
+version = "13.5.76"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cc/6f/57549c740efb57f77a7555b9efed09b822b03d6c77c198e23a8e2fda0c18/nvidia_cuda_cupti-13.5.76-py3-none-manylinux_2_26_aarch64.whl", hash = "sha256:34c25d0ea3f7a67419fe346d5e0a1b2e003f8038ce005273ec5b77fb2601d14d", size = 12594656, upload-time = "2026-12-07T17:03:53.935Z" },
+    { url = "https://files.pythonhosted.org/packages/23/ee/1d81fb772953326fc24bb6be86998b75eaafa295e070bf993ee43cbf138a/nvidia_cuda_cupti-13.5.76-py3-none-manylinux_2_26_x86_64.whl", hash = "sha256:443617781b1f25474f1d7f0c48898cddc13a357f7b64f4ee7e003f2d2d8c97ec", size = 12882078, upload-time = "2026-12-07T17:04:00.597Z" },
+    { url = "https://files.pythonhosted.org/packages/82/9d/782e9fd329a9ed316d9faef1c4973ac18508276503d4cc3bdbcf2312994c/nvidia_cuda_cupti-13.5.76-py3-none-win_amd64.whl", hash = "sha256:60046deb1175d73b3cb27c4d8101afd34755ad32693180188552d85b86000356", size = 8766446, upload-time = "2026-12-07T17:13:39.512Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/12/08d9d3ae5a0373cef0e35e93eca26e136dd5efa35a329f38d7f0351a48e6/nvidia_cuda_cupti-13.5.76-py3-none-win_arm64.whl", hash = "sha256:0b63dc880d5dc8ff22e132750828bdd34e2559cc76a54f80b25da1314ae0a7be", size = 8394804, upload-time = "2026-12-07T17:18:05.538Z" },
 ]
 
 [[package]]
@@ -1613,6 +1766,23 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b4/78/351b5c8cdbd9a6b4fb0d6ee73fb176dcdc1b6b6ad47c2ffff5ae8ca4a1f7/nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_aarch64.whl", hash = "sha256:791853b030602c6a11d08b5578edfb957cadea06e9d3b26adbf8d036135a4afe", size = 10077166, upload-time = "2025-06-05T20:01:01.385Z" },
     { url = "https://files.pythonhosted.org/packages/c1/2e/b84e32197e33f39907b455b83395a017e697c07a449a2b15fd07fc1c9981/nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_x86_64.whl", hash = "sha256:096bcf334f13e1984ba36685ad4c1d6347db214de03dbb6eebb237b41d9d934f", size = 10814997, upload-time = "2025-06-05T20:01:10.168Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/b4/298983ab1a83de500f77d0add86d16d63b19d1a82c59f8eaf04f90445703/nvidia_cuda_cupti_cu12-12.9.79-py3-none-win_amd64.whl", hash = "sha256:1848a9380067560d5bee10ed240eecc22991713e672c0515f9c3d9396adf93c8", size = 7730496, upload-time = "2025-06-05T20:11:26.444Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-nvcc"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cuda-crt" },
+    { name = "nvidia-cuda-runtime" },
+    { name = "nvidia-nvvm" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/04/c7/c61dd1cf982b3e2b35377ca3f0af5981684c08fc55c7628bd20a06ea3ffa/nvidia_cuda_nvcc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:076e24caf034a5d4ccb55246047f60aa2ed66cd3af374b82b3fc5a6247ddf3ad", size = 47812631, upload-time = "2026-12-07T17:04:34.177Z" },
+    { url = "https://files.pythonhosted.org/packages/55/97/39198bb2c2fa7112bd27fd626706afe1de0814101930ad8a34e751226be9/nvidia_cuda_nvcc-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:bf39b7d008e2de2c5f391a4e6a74cba6fe6272c6e393414408e71f1ad2bbe270", size = 41797163, upload-time = "2026-12-07T17:04:24.818Z" },
+    { url = "https://files.pythonhosted.org/packages/30/58/56cac069bf0862f4589af60abf30e553e54aa9ae0a0b0bd809f8e261416e/nvidia_cuda_nvcc-13.5.79-py3-none-win_amd64.whl", hash = "sha256:5a1d4063b90dcd4d302b3d4db5e9e4fadce86b9986835c5e63522a5eb7bfa90f", size = 35596877, upload-time = "2026-12-07T17:13:51.115Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/70/90f694e6b550331283e43a7c5ad4ae44d8dab529f686c0e469db68ed28f9/nvidia_cuda_nvcc-13.5.79-py3-none-win_arm64.whl", hash = "sha256:3e0940c015827e11a305b9575a4ad1187454be36815efb89a059852672068648", size = 31860290, upload-time = "2026-12-07T17:18:18.441Z" },
 ]
 
 [[package]]
@@ -1622,6 +1792,18 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/25/48/b54a06168a2190572a312bfe4ce443687773eb61367ced31e064953dd2f7/nvidia_cuda_nvcc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:5d6a0d32fdc7ea39917c20065614ae93add6f577d840233237ff08e9a38f58f0", size = 40546229, upload-time = "2025-06-05T20:01:53.357Z" },
     { url = "https://files.pythonhosted.org/packages/d6/5c/8cc072436787104bbbcbde1f76ab4a0d89e68f7cebc758dd2ad7913a43d0/nvidia_cuda_nvcc_cu12-12.9.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:44e1eca4d08926193a558d2434b1bf83d57b4d5743e0c431c0c83d51da1df62b", size = 39411138, upload-time = "2025-06-05T20:01:43.182Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/9e/c71c53655a65d7531c89421c282359e2f626838762f1ce6180ea0bbebd29/nvidia_cuda_nvcc_cu12-12.9.86-py3-none-win_amd64.whl", hash = "sha256:8ed7f0b17dea662755395be029376db3b94fed5cbb17c2d35cc866c5b1b84099", size = 34669845, upload-time = "2025-06-05T20:11:56.308Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-nvrtc"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8e/1d/dcba3aded6bd4a14f9dea04e701681969a2fdfe59e8e5eeb3c5559dcc294/nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:6aa9dc4ff34175ec50027965859672e10adeab03aecf8b1cf67ca37b2764b313", size = 58985366, upload-time = "2026-12-07T17:05:20.335Z" },
+    { url = "https://files.pythonhosted.org/packages/01/5b/dec9668a39c160d6bcdfe93539b5cae04e2352c42cfadab38c28ca045f60/nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f1ce2f4efdd0126986a4f4ad60f105fcc2f28e472b24ba5c34ded3d1d416efdd", size = 57710499, upload-time = "2026-12-07T17:05:04.741Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/ee/fe8d7ad2c5b1622f468679ac61f2d45e046c93e9c53db5a22e8049ce1a02/nvidia_cuda_nvrtc-13.5.79-py3-none-win_amd64.whl", hash = "sha256:2c0103d6359b7e4cc772545e61cc0e0c7eb2cc5c20065bd6439293f20eea969f", size = 50215425, upload-time = "2026-12-07T17:14:04.227Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/ce/bf6974d1bcb0523fa82c9bbc52fd626b3ac8ba3be8d32366e120e515ee6c/nvidia_cuda_nvrtc-13.5.79-py3-none-win_arm64.whl", hash = "sha256:a26a83e9af8c924e815812345ef89797036f37f9831eeb2f631bc45da5489304", size = 45116821, upload-time = "2026-12-07T17:18:31.605Z" },
 ]
 
 [[package]]
@@ -1631,6 +1813,18 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b8/85/e4af82cc9202023862090bfca4ea827d533329e925c758f0cde964cb54b7/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:210cf05005a447e29214e9ce50851e83fc5f4358df8b453155d5e1918094dcb4", size = 89568129, upload-time = "2025-06-05T20:02:41.973Z" },
     { url = "https://files.pythonhosted.org/packages/64/eb/c2295044b8f3b3b08860e2f6a912b702fc92568a167259df5dddb78f325e/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:096d4de6bda726415dfaf3198d4f5c522b8e70139c97feef5cd2ca6d4cd9cead", size = 44528905, upload-time = "2025-06-05T20:02:29.754Z" },
+    { url = "https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl", hash = "sha256:72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349", size = 76408187, upload-time = "2025-06-05T20:12:27.819Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-runtime"
+version = "13.5.76"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/20/fb/d468cb5e54331cf302a16acedef42a6776aa9c2c1755d7d7b1f06baaf275/nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d991289d836cc657fa16b7362da7a494a1b56d354f50d422ed42a4d29940ad19", size = 2532868, upload-time = "2026-12-07T17:03:21.984Z" },
+    { url = "https://files.pythonhosted.org/packages/88/50/3e587a53bc63b696945a9d40b61c30d4bf96d811883fd84f0b745a3981ce/nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9b23c3a1cfd00e47ab730c5f74c5ae75521feb803bf4e65b7870e8b6bbff5f13", size = 2510506, upload-time = "2026-12-07T17:03:27.451Z" },
+    { url = "https://files.pythonhosted.org/packages/37/8c/a1a67a5279c74ee8c81645b7525f20fe9a7470015d5af6c6a0146a9b6977/nvidia_cuda_runtime-13.5.76-py3-none-win_amd64.whl", hash = "sha256:424d690b162ede9cfca058fb9f48a195d34cd67a424040a75fceb467b5caf9c8", size = 2799982, upload-time = "2026-12-07T17:13:32.352Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/19/9803a26ba75d3992391bdadf70621caf0162d2f1347da73618adff4db0c4/nvidia_cuda_runtime-13.5.76-py3-none-win_arm64.whl", hash = "sha256:b6012ba478ec8dd01fdb0b5bf5259d5c05bb5be1c571fb27d090d810846e0d61", size = 2778768, upload-time = "2026-12-07T17:17:59.753Z" },
 ]
 
 [[package]]
@@ -1640,6 +1834,7 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bc/e0/0279bd94539fda525e0c8538db29b72a5a8495b0c12173113471d28bce78/nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:83469a846206f2a733db0c42e223589ab62fd2fabac4432d2f8802de4bded0a4", size = 3515012, upload-time = "2025-06-05T20:00:35.519Z" },
     { url = "https://files.pythonhosted.org/packages/bc/46/a92db19b8309581092a3add7e6fceb4c301a3fd233969856a8cbf042cd3c/nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:25bba2dfb01d48a9b59ca474a1ac43c6ebf7011f1b0b8cc44f54eb6ac48a96c3", size = 3493179, upload-time = "2025-06-05T20:00:53.735Z" },
+    { url = "https://files.pythonhosted.org/packages/59/df/e7c3a360be4f7b93cee39271b792669baeb3846c58a4df6dfcf187a7ffab/nvidia_cuda_runtime_cu12-12.9.79-py3-none-win_amd64.whl", hash = "sha256:8e018af8fa02363876860388bd10ccb89eb9ab8fb0aa749aaf58430a9f7c4891", size = 3591604, upload-time = "2025-06-05T20:11:17.036Z" },
 ]
 
 [[package]]
@@ -1647,11 +1842,40 @@ name = "nvidia-cudnn-cu12"
 version = "9.22.0.52"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12" },
+    { name = "nvidia-cublas-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/ff/c6a098c1e0bccc68aac5f1684526cf8936abb7024dcc46dca315b8a6f47f/nvidia_cudnn_cu12-9.22.0.52-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:cd9011812498376f866b9826331cc965ac922eb2df8549c9f2989f10255e5001", size = 774536507, upload-time = "2026-05-08T15:36:09.067Z" },
     { url = "https://files.pythonhosted.org/packages/a0/8f/2ede6b758b7524608472010f632bdd3370ea271d715d1d66044614b84cdc/nvidia_cudnn_cu12-9.22.0.52-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:391b9a7ee6386daaca7f8dca41e83c2c99f760c9581a0400755e87b4287b8847", size = 718382818, upload-time = "2026-05-08T15:37:38.061Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/a4/045f8d0ce6b99726d88e76bbb8ee147123f55e80111d89262762d8149abb/nvidia_cudnn_cu12-9.22.0.52-py3-none-win_amd64.whl", hash = "sha256:5d10117314c861245992dbcf8a6f8ae1f54852137a7c9f80cc9de9fa596f7d62", size = 687235974, upload-time = "2026-05-08T15:39:37.967Z" },
+]
+
+[[package]]
+name = "nvidia-cudnn-cu13"
+version = "9.29.0.40"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cublas" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/47/bb/55ab9fc71b3b8ca3957ca725ac494dabc619763fc50d2740b42b145e6a94/nvidia_cudnn_cu13-9.29.0.40-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:3adbba481f59362871f90aa538bb8e38821a2017e4e6853ecfd52e9057d25379", size = 582142148, upload-time = "2026-12-02T18:25:46.09Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/93/026d80a7faa58a6df3e2fbefb68f8951362d62d91ef9a7f2cea3d586612f/nvidia_cudnn_cu13-9.29.0.40-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:281e8733cf5fa4b43c062d39b4286a053567ac21f786de87a7c1794bd5e92c82", size = 498414755, upload-time = "2026-12-02T20:43:23.201Z" },
+    { url = "https://files.pythonhosted.org/packages/72/1f/be49a32a69014d8fb1d11542928deb9bb23c187c8164a3b4d091d33986a4/nvidia_cudnn_cu13-9.29.0.40-py3-none-win_amd64.whl", hash = "sha256:62d58751d449331dd064c94935a8c89b39c8812b27c10b793e1c457f7a87b0c5", size = 408467699, upload-time = "2026-12-02T21:34:34.308Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/c7/a238244ac41973287f863ec7b11a900e2d8fab1741c09d8abd2eee4b14ef/nvidia_cudnn_cu13-9.29.0.40-py3-none-win_arm64.whl", hash = "sha256:cd738126611a966646694d5915e5fc68f0299bc603c1c676b58b28e29e7d656a", size = 257751431, upload-time = "2026-12-02T20:46:23.015Z" },
+]
+
+[[package]]
+name = "nvidia-cufft"
+version = "12.5.0.65"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-nvjitlink" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/3e/a27f49dd98fd49e72f6f007d0c1827e14e76e31f1339e41dfabc841662bf/nvidia_cufft-12.5.0.65-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:56c1c59b7c131ae0246c1428b246a036cb5997c72c98dccc8e7af34147196637", size = 166272028, upload-time = "2026-12-07T17:08:18.898Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/fc/8a5998eb1f67f170f761589ae9b353edc0ae4ebb7ff5270d8a25db4c23f5/nvidia_cufft-12.5.0.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f56d38bf5c3bd3cb31328384f4070700fd145cce6e62efc3e39f587855cae4bc", size = 166236846, upload-time = "2026-12-07T17:08:34.214Z" },
+    { url = "https://files.pythonhosted.org/packages/29/cc/bcf51cdb1086e551c63af58ec0cd2d2bdf97c1e7319f7f751ef7cd028375/nvidia_cufft-12.5.0.65-py3-none-win_amd64.whl", hash = "sha256:4c14de5c90208d5d50c1e2edaa2be6777d9bc7938974a55add94606c0ce20ef7", size = 165610015, upload-time = "2026-12-07T17:15:13.851Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/f8/517c60405c6026bb9ed3a354cd74c4971fc6524818253886966bf1dc5c1b/nvidia_cufft-12.5.0.65-py3-none-win_arm64.whl", hash = "sha256:878850637c84ee01f835488e2c441e1f602d81c59df6930c75c58e7b67c73d96", size = 165389638, upload-time = "2026-12-07T17:19:35.1Z" },
 ]
 
 [[package]]
@@ -1659,11 +1883,28 @@ name = "nvidia-cufft-cu12"
 version = "11.4.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9b/2b/76445b0af890da61b501fde30650a1a4bd910607261b209cccb5235d3daa/nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1a28c9b12260a1aa7a8fd12f5ebd82d027963d635ba82ff39a1acfa7c4c0fbcf", size = 200822453, upload-time = "2025-06-05T20:05:27.889Z" },
     { url = "https://files.pythonhosted.org/packages/95/f4/61e6996dd20481ee834f57a8e9dca28b1869366a135e0d42e2aa8493bdd4/nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c67884f2a7d276b4b80eb56a79322a95df592ae5e765cf1243693365ccab4e28", size = 200877592, upload-time = "2025-06-05T20:05:45.862Z" },
+    { url = "https://files.pythonhosted.org/packages/20/ee/29955203338515b940bd4f60ffdbc073428f25ef9bfbce44c9a066aedc5c/nvidia_cufft_cu12-11.4.1.4-py3-none-win_amd64.whl", hash = "sha256:8e5bfaac795e93f80611f807d42844e8e27e340e0cde270dcb6c65386d795b80", size = 200067309, upload-time = "2025-06-05T20:13:59.762Z" },
+]
+
+[[package]]
+name = "nvidia-cusolver"
+version = "12.4.2.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cublas" },
+    { name = "nvidia-cusparse" },
+    { name = "nvidia-nvjitlink" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/69/81/b627832ea60459db3a0687513a9988f50e3bc71715f547fcb2bec8d7b150/nvidia_cusolver-12.4.2.4-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:5729d966488903fd521a4b62f5dee38bb93e01ef993ed650b7f6beb37cdd1ce6", size = 301163354, upload-time = "2026-12-07T17:09:49.446Z" },
+    { url = "https://files.pythonhosted.org/packages/98/19/12a917735ae1db05dfbaaf0f550114db1d08bb667c983f490f23559ef4bb/nvidia_cusolver-12.4.2.4-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:5b075a1aa41e30440dda18ff16aa7064f75189a91128dba7ce8aeba5f95e8dbf", size = 255833394, upload-time = "2026-12-07T17:10:12.257Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/14/af0a40c62b83399e536cb7b3d31520cd0b51d3192655cd9f689633fce51c/nvidia_cusolver-12.4.2.4-py3-none-win_amd64.whl", hash = "sha256:ac23ddcfba8ee6c668370ecef8e7f2251908078669373b35abf4f25c53601678", size = 270734181, upload-time = "2026-12-07T17:15:54.519Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/0e/388eea57a39af3d9250418fb2647dd039b4a8b2e803452997be70cfdbb18/nvidia_cusolver-12.4.2.4-py3-none-win_arm64.whl", hash = "sha256:1bd415d0fec583e6573a8bab13198e5d7864a80287afef442677a7ee05dc8a76", size = 269736719, upload-time = "2026-12-07T17:20:30.148Z" },
 ]
 
 [[package]]
@@ -1671,13 +1912,28 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.5.82"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12" },
-    { name = "nvidia-cusparse-cu12" },
-    { name = "nvidia-nvjitlink-cu12" },
+    { name = "nvidia-cublas-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
+    { name = "nvidia-cusparse-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/03/99/686ff9bf3a82a531c62b1a5c614476e8dfa24a9d89067aeedf3592ee4538/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:62efa83e4ace59a4c734d052bb72158e888aa7b770e1a5f601682f16fe5b4fd2", size = 337869834, upload-time = "2025-06-05T20:06:53.125Z" },
     { url = "https://files.pythonhosted.org/packages/33/40/79b0c64d44d6c166c0964ec1d803d067f4a145cca23e23925fd351d0e642/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:15da72d1340d29b5b3cf3fd100e3cd53421dde36002eda6ed93811af63c40d88", size = 338117415, upload-time = "2025-06-05T20:07:16.809Z" },
+    { url = "https://files.pythonhosted.org/packages/32/5d/feb7f86b809f89b14193beffebe24cf2e4bf7af08372ab8cdd34d19a65a0/nvidia_cusolver_cu12-11.7.5.82-py3-none-win_amd64.whl", hash = "sha256:77666337237716783c6269a658dea310195cddbd80a5b2919b1ba8735cec8efd", size = 326215953, upload-time = "2025-06-05T20:14:41.76Z" },
+]
+
+[[package]]
+name = "nvidia-cusparse"
+version = "12.9.8.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-nvjitlink" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9d/77/fe1c620e447c72f31b8cd44ba7ae811be08040a601feb9ba82c26a13cd8b/nvidia_cusparse-12.9.8.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:603efdc3f837442c2ed80b58f0a9fa0756dab5669287c69c91da74239e5850f0", size = 129268187, upload-time = "2026-12-07T17:10:29.886Z" },
+    { url = "https://files.pythonhosted.org/packages/57/18/7d13cd69f18379f3122be53f2cb34174c6c5a2399d313da7b1603f2dcce3/nvidia_cusparse-12.9.8.2-py3-none-manylinux_2_24_x86_64.whl", hash = "sha256:8317dda0eb5c069c6b1617a7e26ef65f6fff84e92a8303a022827f3dc383dd82", size = 117668427, upload-time = "2026-12-07T17:10:47.697Z" },
+    { url = "https://files.pythonhosted.org/packages/77/b4/5dc0604a53ada85b238f7dc68f0a7157d4d409c40659809245df7689b065/nvidia_cusparse-12.9.8.2-py3-none-win_amd64.whl", hash = "sha256:aadc278564bdf0b1fec3fac1edc348eb536135f4644190e4bb29a91f8010ab0a", size = 126743421, upload-time = "2026-12-07T17:16:11.078Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/40/2181e0e84152f09fd2009f5a1531db348110a5fc8be044f1b4c5928e4456/nvidia_cusparse-12.9.8.2-py3-none-win_arm64.whl", hash = "sha256:ae8e3be8fcd27d52d96e120c1d5ab03ea905d68400dcdd0417839b597887d7dc", size = 126228292, upload-time = "2026-12-07T17:20:45.378Z" },
 ]
 
 [[package]]
@@ -1685,11 +1941,12 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.10.65"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5e/6f/8710fbd17cdd1d0fc3fea7d36d5b65ce1933611c31e1861da330206b253a/nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:221c73e7482dd93eda44e65ce567c031c07e2f93f6fa0ecd3ba876a195023e83", size = 366359408, upload-time = "2025-06-05T20:07:42.501Z" },
     { url = "https://files.pythonhosted.org/packages/12/46/b0fd4b04f86577921feb97d8e2cf028afe04f614d17fb5013de9282c9216/nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:73060ce019ac064a057267c585bf1fd5a353734151f87472ff02b2c5c9984e78", size = 366465088, upload-time = "2025-06-05T20:08:20.413Z" },
+    { url = "https://files.pythonhosted.org/packages/73/ef/063500c25670fbd1cbb0cd3eb7c8a061585b53adb4dd8bf3492bb49b0df3/nvidia_cusparse_cu12-12.5.10.65-py3-none-win_amd64.whl", hash = "sha256:9e487468a22a1eaf1fbd1d2035936a905feb79c4ce5c2f67626764ee4f90227c", size = 362504719, upload-time = "2025-06-05T20:15:17.947Z" },
 ]
 
 [[package]]
@@ -1702,12 +1959,33 @@ wheels = [
 ]
 
 [[package]]
+name = "nvidia-nccl-cu13"
+version = "2.32.7"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/16/ab/237fe93bcf36a32c4063d03e11617814d4f8fd3fde0848fba05c28d41616/nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:b0635c3c752847f063926726e872d6282ad7c2058ea725e53a482f1088155a28", size = 206436045, upload-time = "2026-12-01T00:31:37.948Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/c1/dcd3a0487af6ba348626baed686f5eced5e3a78dc76d1bd6570cb0462eaa/nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:aeb74cd018c1825f5bd5a7c3420a288c648001368b85ac3c5569aa4e7658d4ca", size = 206591681, upload-time = "2026-12-01T00:32:14.456Z" },
+]
+
+[[package]]
+name = "nvidia-nvjitlink"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/09/fe593f429d7ebd80c48f62c2f15b8d73020dff8323e7894aa6daec09653a/nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:a5921ccc7a3b110952e60bfac6b4886d296f526d51c07beeef7e51113651dcf0", size = 47296552, upload-time = "2026-12-07T17:12:23.274Z" },
+    { url = "https://files.pythonhosted.org/packages/69/57/9be4751dc799ad3ef9a21b8da87a6885b309941b3e87e84123688b546efb/nvidia_nvjitlink-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:65e301e7ebdad11a93179582067b56fda847f6c180471d2078817ecd6c7fbfe9", size = 46357649, upload-time = "2026-12-07T17:12:14.046Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/e0/386cbba6ed9cf24475c44c4e85275c5e3c07fdc7a398c5dc6468cacadb39/nvidia_nvjitlink-13.5.79-py3-none-win_amd64.whl", hash = "sha256:999db16f69b485ca0ce1c81fbdd28a308137662d8f6585790ab75b49510c83b8", size = 42267627, upload-time = "2026-12-07T17:17:07.146Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/35/65a0a2bca25b4bc261d1a21b9212aa533dcb9a206b937b82fbb0ebf042f4/nvidia_nvjitlink-13.5.79-py3-none-win_arm64.whl", hash = "sha256:a534ef0c7cc0fc58f682468b30e18ee4b2f91a42df1fd7d10f317df6621a9d63", size = 38552753, upload-time = "2026-12-07T17:21:45.508Z" },
+]
+
+[[package]]
 name = "nvidia-nvjitlink-cu12"
 version = "12.9.86"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/46/0c/c75bbfb967457a0b7670b8ad267bfc4fffdf341c074e0a80db06c24ccfd4/nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:e3f1171dbdc83c5932a45f0f4c99180a70de9bd2718c1ab77d14104f6d7147f9", size = 39748338, upload-time = "2025-06-05T20:10:25.613Z" },
     { url = "https://files.pythonhosted.org/packages/97/bc/2dcba8e70cf3115b400fef54f213bcd6715a3195eba000f8330f11e40c45/nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:994a05ef08ef4b0b299829cde613a424382aff7efb08a7172c1fa616cc3af2ca", size = 39514880, upload-time = "2025-06-05T20:10:04.89Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/7e/2eecb277d8a98184d881fb98a738363fd4f14577a4d2d7f8264266e82623/nvidia_nvjitlink_cu12-12.9.86-py3-none-win_amd64.whl", hash = "sha256:cc6fcec260ca843c10e34c936921a1c426b351753587fdd638e8cff7b16bb9db", size = 35584936, upload-time = "2025-06-05T20:16:08.525Z" },
 ]
 
 [[package]]
@@ -1715,11 +1993,34 @@ name = "nvidia-nvshmem-cu12"
 version = "3.6.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl-cu12" },
+    { name = "nvidia-cuda-cccl-cu12", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fb/da/bd8ae5201f8c5751ece31fe4fe489ece10fbcf5fcc1a595855b6459b6d6e/nvidia_nvshmem_cu12-3.6.5-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:7b38521ff84cdfc68da3360fe249cfbabfe05ee9aa271458857476124b03a420", size = 153109548, upload-time = "2026-03-24T19:19:19.523Z" },
     { url = "https://files.pythonhosted.org/packages/9e/da/36fa8307cc40889307fed415d70b67d35ec330ffce889a9c03cf8f616cfa/nvidia_nvshmem_cu12-3.6.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f86db35f1ced21a790fa255dcae7db8998bf8655a95e76c033a6574190b398e4", size = 153270920, upload-time = "2026-03-24T19:19:42.626Z" },
+]
+
+[[package]]
+name = "nvidia-nvshmem-cu13"
+version = "3.9.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cuda-cccl" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/ab/3b5c5d896528182ec28ed48674ced84954059860f03104ed0ddffa09e211/nvidia_nvshmem_cu13-3.9.1-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:a08d4a35421253389aeaad254cb7aacb1ff8ab218778e4062e88b35296a4f93d", size = 471314674, upload-time = "2026-12-08T00:37:35.511Z" },
+    { url = "https://files.pythonhosted.org/packages/40/b6/9384edb21727a38c1c9055cab07b381858b96eba17f78839d32cd1dd2590/nvidia_nvshmem_cu13-3.9.1-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a311a0e5d0482bef9dd476285e46f79e06a8bf22a7a96e3da969d557f1467aad", size = 471598812, upload-time = "2026-12-08T00:39:21.7Z" },
+]
+
+[[package]]
+name = "nvidia-nvvm"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bb/4c/89a7e55be0f64b7895087bf910b95be32901eb1e6e0a77f0ec7e18504155/nvidia_nvvm-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:6344a46b0d656b8a895ccce0e6e8d0d367b323dccaa6d8c3b0018d6d06c7caa9", size = 76376414, upload-time = "2026-12-07T17:13:13.103Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/5b/d329d784da23e64a1da068ec86467b7bb58da6e69ff32cd2f6aa2bac4a0b/nvidia_nvvm-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0c4a398bf0b3e91d9c728b5c0ad9cafd038fbf32c31a8a2805645199893fbd5e", size = 73269530, upload-time = "2026-12-07T17:13:01.812Z" },
+    { url = "https://files.pythonhosted.org/packages/92/34/750c30f4bc3f430cea08e73a38fc258ff63686ca67f87613d4c095782923/nvidia_nvvm-13.5.79-py3-none-win_amd64.whl", hash = "sha256:2d523af482f9ca30ebb5445be83139cd81a7c4eb318fb3e14d68a04f37d4dd84", size = 65847368, upload-time = "2026-12-07T17:17:32.948Z" },
+    { url = "https://files.pythonhosted.org/packages/26/9a/1fd680fbb4f110b5cff46ecaf4f1800a13f6bfe4ce3c53e62d8de7125721/nvidia_nvvm-13.5.79-py3-none-win_arm64.whl", hash = "sha256:e32454d32f7bc3d16839ce9090ed8e11d8ab68d3dc630e1ceff3926a16278828", size = 58371900, upload-time = "2026-12-07T17:22:09.077Z" },
 ]
 
 [[package]]
@@ -2023,7 +2324,7 @@ name = "pytest"
 version = "9.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -2106,7 +2407,7 @@ name = "pyzmq"
 version = "27.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "implementation_name == 'pypy'" },
+    { name = "cffi", marker = "implementation_name == 'pypy' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/04/0b/3c9baedbdf613ecaa7aa07027780b8867f57b6293b6ee50de316c9f3222b/pyzmq-27.1.0.tar.gz", hash = "sha256:ac0765e3d44455adb6ddbf4417dcce460fc40a05978c08efdf2948072f6db540", size = 281750, upload-time = "2025-09-08T23:10:18.157Z" }
 wheels = [
@@ -2247,7 +2548,7 @@ wheels = [
 
 [[package]]
 name = "quex"
-version = "0.3.2"
+version = "0.3.8"
 source = { editable = "." }
 dependencies = [
     { name = "openqasm3", extra = ["parser"] },
@@ -2256,7 +2557,7 @@ dependencies = [
 
 [package.optional-dependencies]
 amd = [
-    { name = "cupy-rocm-7-0", marker = "python_full_version < '3.12'" },
+    { name = "cupy-rocm-7-0", marker = "python_full_version < '3.12' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "jax" },
     { name = "jax-rocm60-plugin" },
     { name = "jaxlib" },
@@ -2266,10 +2567,16 @@ cpu = [
     { name = "jaxlib" },
 ]
 cupy-amd = [
-    { name = "cupy-rocm-7-0", marker = "python_full_version < '3.12'" },
+    { name = "cupy-rocm-7-0", marker = "python_full_version < '3.12' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 cupy-nvidia = [
+    { name = "cupy-cuda13x" },
+]
+cupy-nvidia-cu12 = [
     { name = "cupy-cuda12x" },
+]
+cupy-nvidia-cu13 = [
+    { name = "cupy-cuda13x" },
 ]
 jax-amd = [
     { name = "jax" },
@@ -2278,7 +2585,7 @@ jax-amd = [
 ]
 jax-apple = [
     { name = "jax" },
-    { name = "jax-metal", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'" },
+    { name = "jax-metal", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine != 'arm64' and extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (platform_machine != 'arm64' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (platform_machine != 'arm64' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform != 'darwin' and extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "jaxlib" },
 ]
 jax-cpu = [
@@ -2286,16 +2593,30 @@ jax-cpu = [
     { name = "jaxlib" },
 ]
 jax-nvidia = [
-    { name = "jax", extra = ["cuda12"] },
+    { name = "jax", extra = ["cuda13"] },
+]
+jax-nvidia-cu12 = [
+    { name = "jax", extra = ["cuda12"], marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+]
+jax-nvidia-cu13 = [
+    { name = "jax", extra = ["cuda13"], marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 metal = [
     { name = "jax" },
-    { name = "jax-metal", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'" },
+    { name = "jax-metal", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine != 'arm64' and extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (platform_machine != 'arm64' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (platform_machine != 'arm64' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform != 'darwin' and extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13') or (sys_platform != 'darwin' and extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "jaxlib" },
 ]
 nvidia = [
+    { name = "cupy-cuda13x", marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+    { name = "jax", extra = ["cuda13"], marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
+]
+nvidia-cu12 = [
     { name = "cupy-cuda12x" },
-    { name = "jax", extra = ["cuda12"] },
+    { name = "jax", extra = ["cuda12"], marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu12') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu12')" },
+]
+nvidia-cu13 = [
+    { name = "cupy-cuda13x" },
+    { name = "jax", extra = ["cuda13"], marker = "(extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu13' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu13' and extra == 'extra-4-quex-nvidia-cu13') or (extra != 'extra-4-quex-cupy-nvidia-cu12' and extra != 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 
 [package.dev-dependencies]
@@ -2322,12 +2643,14 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cupy-cuda12x", marker = "extra == 'cupy-nvidia'" },
+    { name = "cupy-cuda12x", marker = "extra == 'cupy-nvidia-cu12'" },
+    { name = "cupy-cuda13x", marker = "extra == 'cupy-nvidia-cu13'" },
     { name = "cupy-rocm-7-0", marker = "python_full_version < '3.12' and extra == 'cupy-amd'" },
     { name = "jax", marker = "extra == 'jax-amd'", specifier = ">=0.6.2" },
     { name = "jax", marker = "extra == 'jax-apple'", specifier = ">=0.6.2" },
     { name = "jax", marker = "extra == 'jax-cpu'", specifier = ">=0.6.2" },
-    { name = "jax", extras = ["cuda12"], marker = "extra == 'jax-nvidia'", specifier = ">=0.6.2" },
+    { name = "jax", extras = ["cuda12"], marker = "extra == 'jax-nvidia-cu12'", specifier = ">=0.6.2" },
+    { name = "jax", extras = ["cuda13"], marker = "extra == 'jax-nvidia-cu13'", specifier = ">=0.8.0" },
     { name = "jax-metal", marker = "platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'jax-apple'" },
     { name = "jax-rocm60-plugin", marker = "extra == 'jax-amd'" },
     { name = "jaxlib", marker = "extra == 'jax-amd'", specifier = ">=0.6.2" },
@@ -2335,14 +2658,19 @@ requires-dist = [
     { name = "jaxlib", marker = "extra == 'jax-cpu'", specifier = ">=0.6.2" },
     { name = "openqasm3", extras = ["parser"], specifier = ">=1.0.1" },
     { name = "quex", extras = ["cupy-amd"], marker = "extra == 'amd'" },
-    { name = "quex", extras = ["cupy-nvidia"], marker = "extra == 'nvidia'" },
+    { name = "quex", extras = ["cupy-nvidia-cu12"], marker = "extra == 'nvidia-cu12'" },
+    { name = "quex", extras = ["cupy-nvidia-cu13"], marker = "extra == 'cupy-nvidia'" },
+    { name = "quex", extras = ["cupy-nvidia-cu13"], marker = "extra == 'nvidia-cu13'" },
     { name = "quex", extras = ["jax-amd"], marker = "extra == 'amd'" },
     { name = "quex", extras = ["jax-apple"], marker = "extra == 'metal'" },
     { name = "quex", extras = ["jax-cpu"], marker = "extra == 'cpu'" },
-    { name = "quex", extras = ["jax-nvidia"], marker = "extra == 'nvidia'" },
+    { name = "quex", extras = ["jax-nvidia-cu12"], marker = "extra == 'nvidia-cu12'" },
+    { name = "quex", extras = ["jax-nvidia-cu13"], marker = "extra == 'jax-nvidia'" },
+    { name = "quex", extras = ["jax-nvidia-cu13"], marker = "extra == 'nvidia-cu13'" },
+    { name = "quex", extras = ["nvidia-cu13"], marker = "extra == 'nvidia'" },
     { name = "threadpoolctl", specifier = ">=3.6.0" },
 ]
-provides-extras = ["jax-cpu", "jax-apple", "jax-nvidia", "cupy-nvidia", "jax-amd", "cupy-amd", "cpu", "metal", "nvidia", "amd"]
+provides-extras = ["jax-cpu", "jax-apple", "jax-nvidia-cu13", "cupy-nvidia-cu13", "jax-nvidia-cu12", "cupy-nvidia-cu12", "jax-nvidia", "cupy-nvidia", "jax-amd", "cupy-amd", "cpu", "metal", "nvidia-cu13", "nvidia-cu12", "nvidia", "amd"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2373,7 +2701,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "rpds-py" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz", hash = "sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8", size = 78036, upload-time = "2025-10-13T15:30:48.871Z" }
 wheels = [
@@ -2664,7 +2992,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alabaster" },
     { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "docutils" },
     { name = "imagesize" },
     { name = "jinja2" },
@@ -2903,7 +3231,7 @@ name = "sqlalchemy"
 version = "2.0.49"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64'" },
+    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64' or (extra == 'extra-4-quex-cupy-nvidia-cu12' and extra == 'extra-4-quex-cupy-nvidia-cu13') or (extra == 'extra-4-quex-jax-nvidia-cu12' and extra == 'extra-4-quex-jax-nvidia-cu13') or (extra == 'extra-4-quex-nvidia-cu12' and extra == 'extra-4-quex-nvidia-cu13')" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/09/45/461788f35e0364a8da7bda51a1fe1b09762d0c32f12f63727998d85a873b/sqlalchemy-2.0.49.tar.gz", hash = "sha256:d15950a57a210e36dd4cec1aac22787e2a4d57ba9318233e2ef8b2daf9ff2d5f", size = 9898221, upload-time = "2026-04-03T16:38:11.704Z" }
