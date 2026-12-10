@@ -38,7 +38,7 @@ nvidia = ["jax[cuda13]>=0.8.0", "cupy-cuda13x"]
 # NVIDIA CUDA 12 (Legacy driver support)
 jax-nvidia-cu12 = ["jax[cuda12]>=0.6.2"]
 cupy-nvidia-cu12 = ["cupy-cuda12x"]
-nvidia-cu12 = ["jax-[cuda12]>=0.6.2", "cupy-cuda12x"]
+nvidia-cu12 = ["jax[cuda12]>=0.6.2", "cupy-cuda12x"]
 
 # Default NVIDIA granular aliases -> CUDA 13
 jax-nvidia = ["quex[jax-nvidia-cu13]"]
